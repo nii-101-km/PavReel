@@ -8,7 +8,7 @@ A local application for generating and assembling video clips with ComfyUI.
 
 ## Demo
 
-[![Misha and Pavlusha — a frame from the demo](demo/preview.jpg)](demo/misha_pavlusha.mp4)
+<a href="demo/misha_pavlusha.mp4"><img src="demo/preview.jpg" alt="Misha and Pavlusha — a frame from the demo" width="320"></a>
 
 [Watch the video with sound](demo/misha_pavlusha.mp4) · 31 seconds
 
