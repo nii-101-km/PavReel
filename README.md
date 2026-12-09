@@ -10,7 +10,9 @@ A local application for generating and assembling video clips with ComfyUI.
 
 <a href="demo/misha_pavlusha.mp4"><img src="demo/preview.jpg" alt="Misha and Pavlusha — a frame from the demo" width="320"></a>
 
-[Watch the video with sound](demo/misha_pavlusha.mp4) · 31 seconds
+https://github.com/user-attachments/assets/f094d961-39b7-4f7f-853e-785f771eb9ad
+
+[Download the original video](demo/misha_pavlusha.mp4) · 31 seconds
 
 The experiment uses seven LTX-2.5 clips at 1024×1024 and 24 fps. Two joins with right latent guides are assembled with overlap removal and smoothing.
 
