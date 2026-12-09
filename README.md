@@ -1,5 +1,7 @@
 # PavReel
 
+Version: **0.1.0**
+
 *Open-source non-linear latent video editor.*
 
 A local application for generating and assembling video clips with ComfyUI.
