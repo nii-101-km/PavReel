@@ -18,7 +18,7 @@ The experiment uses seven LTX-2.5 clips at 1024×1024 and 24 fps. Two joins with
 
 ## Getting started
 
-PavReel requires Python 3.10+, `ffmpeg`, and a running local ComfyUI installation with LTX-2.5 models. Install the ComfyUI KJNodes package and the node in `comfyui_nodes/ltx_latent_continuation` by copying its folder into `ComfyUI/custom_nodes`, then restart ComfyUI.
+PavReel requires Python 3.10+, `ffmpeg`, and a running local ComfyUI installation with LTX-2.5 models. Install the ComfyUI KJNodes package and the node in [ComfyUI LTX Latent Continuation](https://github.com/nii-101-km/comfyui-ltx-latent-continuation) by copying its folder into `ComfyUI/custom_nodes`, then restart ComfyUI.
 
 ```bash
 python3 app.py
