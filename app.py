@@ -98,11 +98,13 @@ class Handler(BaseHTTPRequestHandler):
             elif path == '/api/variant/update': project.update_variant(data['id'], data['values'])
             elif path == '/api/variant/delete': project.delete_variant(data['id'])
             elif path == '/api/column': project.columns(data['action'], data['index'], data.get('variant'))
-            elif path in ('/api/generate', '/api/variant/regenerate'):
+            elif path in ('/api/generate', '/api/variant/regenerate', '/api/loop/decode'):
                 project.require()
                 settings = project.data['settings']
                 generator = ComfyGenerator(settings['comfy_url'], settings['comfy_path'], ROOT / 'templates' / 'ltx25_api.json')
-                if path == '/api/variant/regenerate':
+                if path == '/api/loop/decode':
+                    project.start_loop_decode(generator)
+                elif path == '/api/variant/regenerate':
                     project.start_generation(generator, data['column'], data['id'])
                 else:
                     project.start_generation(generator)

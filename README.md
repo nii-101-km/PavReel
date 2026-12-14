@@ -32,6 +32,19 @@ Latent continuation is used when the boundary images match and the previous sele
 
 In each variant, enable the left and/or right latent and choose the number of latent elements for each selected side (default: 1). Optionally skip the image guide on a side when its latent is used. A right latent requires a completed next variant with a matching boundary image and compatible video settings. Anchoring does not guarantee seamless decoded frames; inspect the montage.
 
+## Working with clips
+
+1. Import a folder containing at least two PNG, JPEG, WebP or BMP images. Images are sorted by filename and each adjacent pair becomes a variant on the timeline.
+2. Open a variant to set its images, prompt, duration and latent guides. Select variants and click **Generate selected**. Generation follows the timeline order.
+3. Choose a saved generation in the variant settings. Regeneration creates another result, and selecting it updates every column using that variant.
+4. Click a clip to preview it. Set the project filter in Settings, then click **Assemble video** to export the selected results.
+
+## Creating a loop
+
+Select completed first and last clips with matching boundary images and video settings. In the last variant, enable **Use right latent**, select one to three latent elements, and regenerate it using the selected first clip as its guide. Enable **Use left latent** when the last clip should continue from its preceding clip.
+
+Click **Decode loop with last latent** on the toolbar. PavReel decodes the loop boundary with the last clip as context, searches for matching frames, blends the insertion boundaries and saves a separate assembled video with audio. The result appears at the bottom of the window. Run the operation again after changing the selected first or last generation, and review the resulting picture and sound at the loop boundary.
+
 ## About
 
 Developed beneath the cupboard, under the auspices of the Order of the Three Bottle Caps.

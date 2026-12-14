@@ -10,6 +10,7 @@ import uuid
 from pathlib import Path
 
 from framewheel.generator import GenerationRequest
+from framewheel.loop_decode import decode_loop
 
 DEFAULT_PROMPT = 'A smooth cinematic transition from the first image to the second, natural motion and consistent lighting.'
 IMAGE_TYPES = {'.png', '.jpg', '.jpeg', '.webp', '.bmp'}
@@ -281,6 +282,25 @@ class Project:
             with self.lock: self.job['message'] = 'Generation complete'
         except Exception as error:
             with self.lock: self.job['error'] = str(error); self.job['message'] = 'Generation stopped'
+        finally:
+            with self.lock: self.job['running'] = False
+
+    def start_loop_decode(self, generator):
+        with self.lock:
+            self.require(); self._idle()
+            self.job = {'running': True, 'message': 'Decoding loop', 'error': None}
+            threading.Thread(target=self._loop_decode, args=(generator,), daemon=True).start()
+
+    def _loop_decode(self, generator):
+        try:
+            output = decode_loop(self, generator)
+            with self.lock:
+                self.job['message'] = 'Loop decoded'
+                self.job['output'] = str(output.relative_to(self.path))
+        except Exception as error:
+            with self.lock:
+                self.job['message'] = 'Loop decoding stopped'
+                self.job['error'] = str(error)
         finally:
             with self.lock: self.job['running'] = False
 

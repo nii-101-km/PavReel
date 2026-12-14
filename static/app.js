@@ -60,7 +60,7 @@ function render() {
   $('#status').textContent = state.job.error || state.job.message || (p ? 'Project saved' : 'Waiting for a project');
   $('#status-dot').className = 'dot ' + (state.job.error ? 'red' : state.job.running ? 'purple' : 'dim');
   const link=$('#export-link'); link.hidden = !state.job.output; if(state.job.output) link.href=url(state.job.output);
-  $('#generate').disabled = !!state.job.running; $('#assemble').disabled = !!state.job.running;
+  $('#generate').disabled = !!state.job.running; $('#assemble').disabled = !!state.job.running; $('#loop-decode').disabled = !!state.job.running;
   if (!p) return;
   const signature=JSON.stringify([p.columns,p.variants,state.job.running,window.innerHeight,window.innerWidth]);
   if (signature === lastDraw) return; lastDraw=signature;
@@ -135,7 +135,7 @@ $('#variant-delete').onclick=async()=>{if(confirm('Delete this shared variant fr
 function columnDialog(mode){if(!state.project){showError('Create a project first.');return}columnAction=mode;$('#column-title').textContent=mode==='insert'?'Insert column':'Delete column';$('#column-label').firstChild.textContent=mode==='insert'?'Insert after column (0 for beginning)':'Column number';$('#column-number').min=mode==='insert'?0:1;$('#column-number').max=state.project.columns.length;$('#column-number').value=mode==='insert'?state.project.columns.length:Math.max(1,activeColumn+1);$('#column-dialog').showModal()}
 $('#column-insert').onclick=()=>columnDialog('insert');$('#column-delete').onclick=()=>columnDialog('delete');
 $('#column-form').onsubmit=async e=>{e.preventDefault();let n=Number($('#column-number').value);if(await action('column',{action:columnAction,index:columnAction==='insert'?n:n-1}))$('#column-dialog').close()};
-$('#generate').onclick=()=>action('generate',{});$('#assemble').onclick=()=>action('assemble',{});
+$('#generate').onclick=()=>action('generate',{});$('#assemble').onclick=()=>action('assemble',{});$('#loop-decode').onclick=()=>action('loop/decode',{});
 function preview(v){if(!v)return;let r=result(v);$('#preview-title').textContent=v.name;let video=$('#preview-video');video.pause();video.hidden=!r;video.removeAttribute('src');$('#preview-frames').hidden=!!r;$('#preview-message').textContent=r?'':'Not generated yet';if(!r){for(const [id,path,label] of [['preview-first',v.start,'First frame'],['preview-last',v.end,'Last frame']]){const frame=$('#'+id);frame.replaceChildren();if(path){const image=document.createElement('img');image.src=url(path);image.alt=label;frame.append(image)}else frame.textContent=label+' not selected'}}if(r){const filters={none:'none',film:'sepia(.26) contrast(1.09) saturate(.86)',mono:'grayscale(1)',warm:'sepia(.24) saturate(1.15)',cool:'saturate(.88) hue-rotate(15deg)',vivid:'saturate(1.5) contrast(1.08)'};video.style.filter=filters[state.project.settings.filter]||'none';video.src=url(r.video);video.load()}$('#preview-dialog').showModal()}
 $('#preview-dialog').addEventListener('close',()=>$('#preview-video').pause());
 for(const b of document.querySelectorAll('[data-close]')) b.onclick=()=>b.closest('dialog').close();
